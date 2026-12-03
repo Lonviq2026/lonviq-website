@@ -23,7 +23,7 @@
 <meta content="https://lonviq.com/product-stilllife.png" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&amp;display=swap" rel="stylesheet"/>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"LONVIQ Kollagen Beauty","image":"https://lonviq.com/product-stilllife.png","description":"14.710 mg hydrolysierte Rinderkollagenpeptide Typ I & III mit Vitamin C (Calciumascorbat), Zink und Biotin. 450 g Pulver, 30 Portionen.","sku":"LONVIQ-KB-450","gtin13":"5908119889804","category":"Nahrungsergänzungsmittel","brand":{"@type":"Brand","name":"LONVIQ"},"manufacturer":{"@type":"Organization","name":"MOLIS Sp. z o.o.","address":{"@type":"PostalAddress","streetAddress":"ul. Akacjowa 2","postalCode":"55-080","addressLocality":"Smolec","addressCountry":"PL"}},"offers":{"@type":"Offer","availability":"https://schema.org/InStock","url":"https://www.amazon.de/dp/B0H6XHPRJW","priceCurrency":"EUR","price":"34.99","priceValidUntil":"2027-12-31"}}
 </script>
@@ -93,7 +93,7 @@ img,video,iframe,table { max-width:100%; height:auto; }
    RESET & BASE
    ========================================= */
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; font-size:16px; }
+html { scroll-behavior:smooth; font-size:16px; scroll-padding-top:66px; }
 body {
   font-family: var(--body);
   background: var(--bg);
@@ -791,8 +791,57 @@ footer {
   footer { flex-direction:column; text-align:center; }
   .footer-links { justify-content:center; }
   .nav-cta { display:none; }
+  .nav-link[href="/electrolytes-extreme.html"] { display:none; }
   .women-grid { grid-template-columns:1fr; }
 }
+
+
+/* =========================================
+   SPLIT — wybór produktu (kolagen | elektrolity)
+   ========================================= */
+.split { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100vh - 65px); }
+.split-half { position:relative; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; }
+.split-half:focus-visible { outline:3px solid var(--terra); outline-offset:-3px; }
+/* kolagen: tożsamość LONVIQ Kollagen Beauty */
+.split-col { background:var(--cream); color:var(--espresso); }
+.split-col .split-img { position:relative; flex:1 1 auto; min-height:300px; overflow:hidden; }
+.split-col img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 38%; transition:transform .8s ease; }
+.split-col .split-img::after { content:""; position:absolute; left:0; right:0; bottom:0; height:22%; background:linear-gradient(to top, var(--cream), rgba(237,235,230,0)); }
+.split-col .split-copy { position:relative; z-index:1; padding:8px clamp(28px,5vw,64px) clamp(28px,4vw,52px); }
+.split-col .split-eye { font-family:var(--body); font-size:11px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--terra-dk); margin-bottom:14px; }
+.split-col .split-title { font-family:var(--display); font-weight:600; font-size:clamp(40px,4.6vw,68px); line-height:1; margin-bottom:14px; }
+.split-col .split-title em { font-style:italic; color:var(--terra); }
+.split-col .split-sub { font-family:var(--body); color:var(--stone); font-size:15px; max-width:380px; margin-bottom:26px; }
+.split-col .split-btn { display:inline-block; background:var(--terra); color:var(--cream); font-family:var(--body); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:13px 26px; transition:background .2s; }
+.split-col:hover img { transform:scale(1.03); }
+.split-col:hover .split-btn { background:var(--terra-dk); }
+/* elektrolity: LONVIQ Performance Series, Electrolytes Extreme (czerń, żółty, kursywa, pasy) */
+.split-ely { --x-bg:#0E0E0E; --x-ink:#F4F4F2; --x-yel:#FCD800; --x-mute:#9C9C96; background:var(--x-bg); color:var(--x-ink); font-family:'Montserrat', system-ui, sans-serif; justify-content:center; }
+.split-ely::before, .split-ely::after { content:""; position:absolute; background:var(--x-yel); transform:skewX(-28deg); pointer-events:none; }
+.split-ely::before { width:46px; height:46%; right:150px; bottom:-6%; }
+.split-ely::after { width:22px; height:40%; right:108px; bottom:-6%; }
+.x-wrap { position:relative; z-index:1; padding:clamp(28px,5vw,64px); }
+.x-series { font-size:11px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--x-mute); margin-bottom:12px; }
+.x-series i { color:var(--x-yel); font-style:normal; letter-spacing:-.05em; margin-left:6px; }
+.x-title { font-weight:900; font-style:italic; text-transform:uppercase; font-size:clamp(32px,3.4vw,54px); line-height:.92; letter-spacing:-.01em; margin-bottom:14px; }
+.x-title span { color:var(--x-yel); display:block; }
+.x-line { font-weight:600; font-size:clamp(15px,1.25vw,18px); color:#d9d9d4; max-width:420px; margin-bottom:18px; }
+.x-pack { width:min(100%,460px); margin:4px 0 18px -10px; transition:transform .5s ease; }
+.split-ely:hover .x-pack { transform:translateY(-6px) rotate(-1deg); }
+.x-btn { display:inline-block; background:var(--x-yel); color:#0E0E0E; font-weight:800; font-style:italic; font-size:13px; letter-spacing:.1em; text-transform:uppercase; padding:13px 26px; transition:background .2s, color .2s; }
+.split-ely:hover .x-btn { background:var(--x-ink); }
+@media (max-width:900px){
+  .split { grid-template-columns:1fr; min-height:0; }
+  .split-half { min-height:0; }
+  .split-col .split-img { flex:none; height:46vh; min-height:260px; }
+  .split-ely { padding-top:36px; }
+  .x-wrap { text-align:center; }
+  .x-line { margin-left:auto; margin-right:auto; }
+  .x-pack { margin:4px auto 18px; }
+  .split-col .split-copy { text-align:center; }
+  .split-col .split-sub { margin-left:auto; margin-right:auto; }
+}
+@media (prefers-reduced-motion:reduce){ .split-col img, .x-pack { transition:none; } }
 
 body.lang-pl .journal-teaser, body.lang-pl .nav-link[href="/blog/"], body.lang-pl a[href="/blog/"] { display:none !important; }
 </style>
@@ -804,6 +853,10 @@ body.lang-pl .journal-teaser, body.lang-pl .nav-link[href="/blog/"], body.lang-p
 <img alt="LONVIQ" class="nav-logo-img" height="36" src="/lonviq-logo.png"/>
 </a>
 <div class="nav-right">
+<a class="nav-link" href="/electrolytes-extreme.html">
+<span class="de">Extreme</span><span class="pl">Extreme</span>
+<span class="en">Extreme</span>
+</a>
 <a class="nav-link" href="/blog/">
 <span class="de">Blog</span><span class="pl">Blog</span>
 <span class="en">Blog</span>
@@ -816,8 +869,34 @@ body.lang-pl .journal-teaser, body.lang-pl .nav-link[href="/blog/"], body.lang-p
 </a>
 </div>
 </nav>
+<!-- ============ SPLIT: wybór produktu ============ -->
+<section class="split" aria-label="LONVIQ">
+<a class="split-half split-col" href="#kollagen">
+<div class="split-img"><img alt="LONVIQ Kollagen Beauty 450 g" loading="eager" src="/still-life.png"/></div>
+<div class="split-copy">
+<p class="split-eye de">Kollagen · 450 g · 30 Portionen</p><p class="split-eye pl">Kolagen · 450 g · 30 porcji</p>
+<p class="split-eye en">Collagen · 450 g · 30 servings</p>
+<h2 class="split-title">Kollagen<br/><em>Beauty</em></h2>
+<p class="split-sub de">14.710 mg Kollagenpeptide Typ I &amp; III mit Vitamin C, Zink und Biotin. Kein Zauber. Nur Zutaten.</p><p class="split-sub pl">14 710 mg peptydów kolagenu typu I i III z witaminą C, cynkiem i biotyną. Bez magii. Tylko składniki.</p>
+<p class="split-sub en">14,710 mg collagen peptides type I &amp; III with vitamin C, zinc and biotin. No magic. Just ingredients.</p>
+<span class="split-btn de">Entdecken ↓</span><span class="split-btn pl">Poznaj ↓</span>
+<span class="split-btn en">Discover ↓</span>
+</div>
+</a>
+<a class="split-half split-ely" href="/electrolytes-extreme.html">
+<div class="x-wrap">
+<p class="x-series">LONVIQ Performance Series<i>///</i></p>
+<h2 class="x-title">Electrolytes<span>Extreme</span></h2>
+<p class="x-line de">Für Extremsport. 173 mg Magnesium pro Stick, 0 g Zucker, bei jedem Wetter.</p><p class="x-line pl">Dla sportów ekstremalnych. 173 mg magnezu w saszetce, 0 g cukru, w każdych warunkach.</p>
+<p class="x-line en">For extreme sports. 173 mg magnesium per stick, 0 g sugar, in any weather.</p>
+<img alt="LONVIQ Electrolytes Extreme, 30 sticks, mango" class="x-pack" loading="eager" src="/electrolytes-extreme.webp"/>
+<span class="x-btn de">Mehr erfahren →</span><span class="x-btn pl">Zobacz →</span>
+<span class="x-btn en">Learn more →</span>
+</div>
+</a>
+</section>
 <!-- ============ HERO ============ -->
-<section class="hero">
+<section class="hero" id="kollagen">
 <div class="hero-text">
 <p class="hero-eyebrow de">Kollagen Beauty — Neue Generation</p><p class="hero-eyebrow pl">Kollagen Beauty — nowa generacja</p>
 <p class="hero-eyebrow en">Collagen Beauty — Next Generation</p>
@@ -1226,6 +1305,8 @@ body.lang-pl .journal-teaser, body.lang-pl .nav-link[href="/blog/"], body.lang-p
 <a class="en" href="/imprint.html">Imprint</a>
 <a class="de" href="/privacy.html">Datenschutz</a><a class="pl" href="/privacy.html">Prywatność</a>
 <a class="en" href="/privacy.html">Privacy Policy</a>
+<a class="de" href="/electrolytes-extreme.html">Electrolytes Extreme</a><a class="pl" href="/electrolytes-extreme.html">Electrolytes Extreme</a>
+<a class="en" href="/electrolytes-extreme.html">Electrolytes Extreme</a>
 <a href="https://www.amazon.de/dp/B0H6XHPRJW" rel="noopener" target="_blank">Amazon.de</a>
 </nav>
 <p class="footer-copy de">
@@ -1261,12 +1342,18 @@ function setLang(l) {
     if (p && !p.querySelector(':scope > .pl')) de.classList.add('nopl');
   });
 
-  if (saved) { setLang(saved); return; }              // respect an explicit choice
+  if (saved === 'it') saved = 'en';                    // IT istnieje tylko na podstronie elektrolitów
+  if (saved && ['de','en','pl'].indexOf(saved) > -1) { setLang(saved); return; }  // respect an explicit choice
   fetch('/cdn-cgi/trace').then(function(r){ return r.text(); }).then(function(t){
     var m = t.match(/^loc=([A-Z]{2})/m);
     if (m && m[1] === 'PL') {
       document.body.className = 'lang-pl';
       document.documentElement.lang = 'pl';
+    } else if (m && m[1] === 'IT') {                 // Włochy: strona główna po angielsku
+      document.body.className = 'lang-en';
+      document.documentElement.lang = 'en';
+      var bd=document.getElementById('btn-de'), be=document.getElementById('btn-en');
+      if(bd) bd.classList.remove('active'); if(be) be.classList.add('active');
     }
   }).catch(function(){ /* stay on default DE */ });
 })();
