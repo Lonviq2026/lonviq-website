@@ -10,7 +10,7 @@
 <meta content="#0E0E0E" name="theme-color"/>
 <meta content="LONVIQ Electrolytes Extreme" property="og:title"/>
 <meta content="Built for extreme sports. 173 mg magnesium per stick, 0 g sugar." property="og:description"/>
-<meta content="https://lonviq.com/electrolytes-extreme.webp" property="og:image"/>
+<meta content="https://lonviq.com/img/extreme-moto-1672.webp" property="og:image"/>
 <meta content="website" property="og:type"/>
 <meta content="https://lonviq.com/electrolytes-extreme.html" property="og:url"/>
 <meta content="en_GB" property="og:locale"/>
@@ -135,6 +135,30 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 .footer-links a:hover { color:var(--yel); }
 .footer-copy { width:100%; font-size:11px; color:var(--mute); }
 
+
+/* ZDJĘCIA: pas MTB i galeria */
+.band { position:relative; min-height:min(82vh,760px); display:flex; align-items:center; overflow:hidden; background:var(--bg); }
+.band img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%; }
+.band::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(14,14,14,.92) 0%, rgba(14,14,14,.72) 34%, rgba(14,14,14,.1) 62%, rgba(14,14,14,0) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(14,14,14,0) 18%); z-index:1; }
+.band .wrap { z-index:2; width:100%; }
+.band .h2 { font-size:clamp(34px,4.6vw,64px); max-width:620px; }
+.band .lead { max-width:470px; color:#e4e4df; }
+.band .bar { display:block; width:64px; height:6px; background:var(--yel); transform:skewX(-28deg); margin:0 0 22px 4px; }
+.gallery { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:30px; }
+.shot { position:relative; overflow:hidden; aspect-ratio:16/10; background:#000; }
+.shot img { width:100%; height:100%; object-fit:cover; transition:transform .8s ease; }
+.shot:hover img { transform:scale(1.04); }
+.shot::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(14,14,14,.85) 0%, rgba(14,14,14,0) 45%); }
+.shot .lbl { position:absolute; left:18px; bottom:18px; z-index:1; background:var(--yel); color:var(--bg); font-weight:800; font-style:italic; text-transform:uppercase; font-size:13px; letter-spacing:.08em; padding:7px 14px; transform:skewX(-12deg); }
+.shot .lbl span { display:inline-block; transform:skewX(12deg); }
+@media (max-width:900px){
+  .band { min-height:auto; flex-direction:column; align-items:stretch; }
+  .band img { position:relative; inset:auto; height:56vw; min-height:240px; object-position:75% 35%; }
+  .band::before { background:linear-gradient(0deg, var(--bg) 0%, rgba(14,14,14,0) 30%); height:56vw; min-height:240px; bottom:auto; }
+  .band .wrap { padding-top:6px; padding-bottom:20px; }
+  .gallery { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce){ .shot img { transition:none; } }
 @media (max-width:900px){
   .hero .wrap, .two { grid-template-columns:1fr; }
   .hero-img { order:-1; max-width:520px; margin:0 auto; }
@@ -194,13 +218,24 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 </div>
 </div>
 
-<!-- DLA KOGO -->
-<section class="block">
+<!-- PAS ZDJĘCIOWY: MTB -->
+<section class="band">
+<img alt="Mountain biker in black and yellow on a rocky alpine trail" decoding="async" height="941" loading="lazy" sizes="(max-width:900px) 100vw, 100vw" src="/img/extreme-mtb-1672.webp" srcset="/img/extreme-mtb-900.webp 900w, /img/extreme-mtb-1672.webp 1672w" width="1672"/>
 <div class="wrap">
+<span class="bar" aria-hidden="true"></span>
 <p class="eye en">Made for the hardest conditions</p><p class="eye it">Fatto per le condizioni più dure</p><p class="eye pl">Na najtrudniejsze warunki</p>
 <h2 class="h2 en">Long day. Rough terrain. Any weather.</h2>
 <h2 class="h2 it">Giornata lunga. Terreno duro. Ogni meteo.</h2>
 <h2 class="h2 pl">Długi dzień. Ciężki teren. Każda pogoda.</h2>
+<p class="lead en">Sun on the ridge, fog in the valley, mud on the descent. One stick in your bottle goes everywhere you do.</p>
+<p class="lead it">Sole sulla cresta, nebbia a valle, fango in discesa. Uno stick nella borraccia va ovunque vai tu.</p>
+<p class="lead pl">Słońce na grani, mgła w dolinie, błoto na zjeździe. Jedna saszetka w bidonie jedzie wszędzie tam, gdzie Ty.</p>
+</div>
+</section>
+
+<!-- DLA KOGO -->
+<section class="block" style="padding-top:clamp(36px,6vh,70px)">
+<div class="wrap">
 <div class="cards">
 <div class="card">
 <svg class="ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2.5C9 7 6 10.5 6 14a6 6 0 0 0 12 0c0-3.5-3-7-6-11.5z"/></svg>
@@ -265,6 +300,20 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <li><span class="s">K</span><span>Potas pomaga w prawidłowym funkcjonowaniu mięśni.</span></li>
 <li><span class="s">K</span><span>Potas pomaga w prawidłowym funkcjonowaniu układu nerwowego.</span></li>
 </ul>
+</div>
+</div>
+</section>
+
+<!-- GALERIA -->
+<section class="block" style="padding-top:0">
+<div class="wrap">
+<p class="eye en">Where it rides</p><p class="eye it">Dove ti accompagna</p><p class="eye pl">Gdzie jedzie z Tobą</p>
+<h2 class="h2 en">From the start gate to the last kilometre.</h2>
+<h2 class="h2 it">Dal cancello di partenza all'ultimo chilometro.</h2>
+<h2 class="h2 pl">Od maszyny startowej do ostatniego kilometra.</h2>
+<div class="gallery">
+<figure class="shot"><img alt="Motocross rider in LONVIQ Electrolytes kit cornering on a dirt track" decoding="async" height="941" loading="lazy" sizes="(max-width:900px) 100vw, 50vw" src="/img/extreme-moto-1672.webp" srcset="/img/extreme-moto-900.webp 900w, /img/extreme-moto-1672.webp 1672w" width="1672"/><figcaption class="lbl"><span class="en">Motocross &amp; enduro</span><span class="it">Motocross ed enduro</span><span class="pl">Motocross i enduro</span></figcaption></figure>
+<figure class="shot"><img alt="Trail runner in a yellow shirt at sunrise along a river" decoding="async" height="941" loading="lazy" sizes="(max-width:900px) 100vw, 50vw" src="/img/extreme-run-1672.webp" srcset="/img/extreme-run-900.webp 900w, /img/extreme-run-1672.webp 1672w" width="1672"/><figcaption class="lbl"><span>Trail running</span></figcaption></figure>
 </div>
 </div>
 </section>
