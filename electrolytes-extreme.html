@@ -101,9 +101,16 @@ section.block { padding:clamp(56px,10vh,110px) 0; position:relative; }
 
 /* oświadczenia */
 .two { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,5vw,80px); align-items:start; }
-.claims { list-style:none; border-top:2px solid var(--yel); }
-.claims li { border-bottom:1px solid var(--line); padding:15px 0; display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:baseline; color:#e2e2dd; }
-.claims .s { font-weight:800; font-size:19px; color:var(--yel); }
+.mblocks { display:grid; gap:14px; }
+.mblock { background:var(--card); border:2px solid var(--yel); padding:22px 24px 18px; }
+.mblock header { display:flex; align-items:center; gap:16px; padding-bottom:14px; margin-bottom:6px; border-bottom:1px solid var(--line); }
+.mblock .sym { flex:none; width:58px; height:58px; display:flex; align-items:center; justify-content:center; font-weight:900; font-style:italic; font-size:28px; background:var(--yel); color:var(--bg); }
+.mblock h3 { font-weight:800; font-style:italic; text-transform:uppercase; font-size:20px; line-height:1.1; }
+.mblock header p { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--yel); margin-top:4px; }
+.mblock ul { list-style:none; }
+.mblock li { position:relative; padding:9px 0 9px 26px; color:#e2e2dd; font-size:15px; line-height:1.45; }
+.mblock li + li { border-top:1px solid rgba(255,255,255,.06); }
+.mblock li::before { content:""; position:absolute; left:2px; top:15px; width:12px; height:6px; border-left:2px solid var(--yel); border-bottom:2px solid var(--yel); transform:rotate(-45deg); }
 
 /* kroki */
 .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
@@ -273,33 +280,18 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <p class="lead pl">Większość elektrolitów opiera się na soli i dodaje magnezu niewiele. Tu jedna saszetka pokrywa prawie połowę dziennej wartości referencyjnej magnezu.</p>
 </div>
 <div>
-<ul class="claims en">
-<li><span class="s">Mg</span><span>Magnesium contributes to a reduction of tiredness and fatigue.</span></li>
-<li><span class="s">Mg</span><span>Magnesium contributes to normal psychological function.</span></li>
-<li><span class="s">Mg</span><span>Magnesium contributes to normal functioning of the nervous system.</span></li>
-<li><span class="s">Mg</span><span>Magnesium contributes to normal muscle function.</span></li>
-<li><span class="s">Mg</span><span>Magnesium contributes to electrolyte balance.</span></li>
-<li><span class="s">K</span><span>Potassium contributes to normal muscle function.</span></li>
-<li><span class="s">K</span><span>Potassium contributes to normal functioning of the nervous system.</span></li>
-</ul>
-<ul class="claims it">
-<li><span class="s">Mg</span><span>Il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento.</span></li>
-<li><span class="s">Mg</span><span>Il magnesio contribuisce alla normale funzione psicologica.</span></li>
-<li><span class="s">Mg</span><span>Il magnesio contribuisce al normale funzionamento del sistema nervoso.</span></li>
-<li><span class="s">Mg</span><span>Il magnesio contribuisce alla normale funzione muscolare.</span></li>
-<li><span class="s">Mg</span><span>Il magnesio contribuisce all'equilibrio elettrolitico.</span></li>
-<li><span class="s">K</span><span>Il potassio contribuisce alla normale funzione muscolare.</span></li>
-<li><span class="s">K</span><span>Il potassio contribuisce al normale funzionamento del sistema nervoso.</span></li>
-</ul>
-<ul class="claims pl">
-<li><span class="s">Mg</span><span>Magnez pomaga w zmniejszeniu uczucia zmęczenia i znużenia.</span></li>
-<li><span class="s">Mg</span><span>Magnez pomaga w utrzymaniu prawidłowych funkcji psychologicznych.</span></li>
-<li><span class="s">Mg</span><span>Magnez pomaga w prawidłowym funkcjonowaniu układu nerwowego.</span></li>
-<li><span class="s">Mg</span><span>Magnez pomaga w prawidłowym funkcjonowaniu mięśni.</span></li>
-<li><span class="s">Mg</span><span>Magnez pomaga w utrzymaniu równowagi elektrolitowej.</span></li>
-<li><span class="s">K</span><span>Potas pomaga w prawidłowym funkcjonowaniu mięśni.</span></li>
-<li><span class="s">K</span><span>Potas pomaga w prawidłowym funkcjonowaniu układu nerwowego.</span></li>
-</ul>
+<div class="mblocks en">
+<article class="mblock"><header><span class="sym">Mg</span><div><h3>Magnesium</h3><p>173 mg · 46% NRV per stick</p></div></header><ul><li>Magnesium contributes to a reduction of tiredness and fatigue.</li><li>Magnesium contributes to normal psychological function.</li><li>Magnesium contributes to normal functioning of the nervous system.</li><li>Magnesium contributes to normal muscle function.</li><li>Magnesium contributes to electrolyte balance.</li></ul></article>
+<article class="mblock"><header><span class="sym">K</span><div><h3>Potassium</h3><p>346 mg · 17% NRV per stick</p></div></header><ul><li>Potassium contributes to normal muscle function.</li><li>Potassium contributes to normal functioning of the nervous system.</li></ul></article>
+</div>
+<div class="mblocks it">
+<article class="mblock"><header><span class="sym">Mg</span><div><h3>Magnesio</h3><p>173 mg · 46% VNR per stick</p></div></header><ul><li>Il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento.</li><li>Il magnesio contribuisce alla normale funzione psicologica.</li><li>Il magnesio contribuisce al normale funzionamento del sistema nervoso.</li><li>Il magnesio contribuisce alla normale funzione muscolare.</li><li>Il magnesio contribuisce all'equilibrio elettrolitico.</li></ul></article>
+<article class="mblock"><header><span class="sym">K</span><div><h3>Potassio</h3><p>346 mg · 17% VNR per stick</p></div></header><ul><li>Il potassio contribuisce alla normale funzione muscolare.</li><li>Il potassio contribuisce al normale funzionamento del sistema nervoso.</li></ul></article>
+</div>
+<div class="mblocks pl">
+<article class="mblock"><header><span class="sym">Mg</span><div><h3>Magnez</h3><p>173 mg · 46% RWS w saszetce</p></div></header><ul><li>Magnez pomaga w zmniejszeniu uczucia zmęczenia i znużenia.</li><li>Magnez pomaga w utrzymaniu prawidłowych funkcji psychologicznych.</li><li>Magnez pomaga w prawidłowym funkcjonowaniu układu nerwowego.</li><li>Magnez pomaga w prawidłowym funkcjonowaniu mięśni.</li><li>Magnez pomaga w utrzymaniu równowagi elektrolitowej.</li></ul></article>
+<article class="mblock"><header><span class="sym">K</span><div><h3>Potas</h3><p>346 mg · 17% RWS w saszetce</p></div></header><ul><li>Potas pomaga w prawidłowym funkcjonowaniu mięśni.</li><li>Potas pomaga w prawidłowym funkcjonowaniu układu nerwowego.</li></ul></article>
+</div>
 </div>
 </div>
 </section>
