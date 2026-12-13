@@ -63,7 +63,8 @@ body.lang-pl .en, body.lang-pl .it { display:none !important; }
 .stripes::after { width:26px; height:86%; right:18px; }
 
 /* HERO */
-.hero { position:relative; overflow:hidden; padding:clamp(40px,8vh,100px) 0 clamp(40px,7vh,90px); background:radial-gradient(ellipse at 70% 40%, #262626 0%, var(--bg) 62%); }
+.hero { position:relative; overflow:hidden; padding:clamp(40px,8vh,100px) 0 clamp(40px,7vh,90px); background:radial-gradient(ellipse 50% 65% at 72% 52%, #4a4a48 0%, #333331 30%, #1d1d1c 58%, var(--bg) 85%); }
+@media (max-width:900px){ .hero { background:radial-gradient(ellipse 90% 38% at 50% 22%, #4a4a48 0%, #2c2c2b 45%, var(--bg) 85%); } }
 .hero .stripes { right:4%; bottom:0; width:200px; height:42%; opacity:.95; }
 .hero .wrap { display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(24px,4vw,64px); align-items:center; }
 .tag { display:inline-block; background:var(--yel); color:var(--bg); font-weight:800; font-style:italic; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; transform:skewX(-12deg); margin-bottom:22px; }
@@ -81,7 +82,26 @@ body.lang-pl .en, body.lang-pl .it { display:none !important; }
 .btn { display:inline-block; background:var(--yel); color:var(--bg); font-weight:800; font-style:italic; font-size:13px; letter-spacing:.1em; text-transform:uppercase; padding:15px 30px; transition:background .2s; }
 .btn:hover { background:var(--ink); }
 .btn-ghost { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; border-bottom:2px solid var(--yel); padding:4px 0; }
-.hero-img { width:100%; height:auto; filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)); }
+.pack-anim { position:relative; width:100%; }
+.pack-anim .float { position:relative; animation:packFloat 6s ease-in-out infinite; will-change:transform; }
+.hero-img { display:block; width:100%; height:auto; filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)); }
+/* błysk światła tylko na pudełku: maska = ten sam obraz */
+.pack-anim .float::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.38) 48%, rgba(255,250,220,.18) 52%, transparent 62%);
+  background-size:300% 100%; background-repeat:no-repeat; animation:packSweep 6s ease-in-out infinite;
+  -webkit-mask:url(/electrolytes-extreme-nano3.webp) center/100% 100% no-repeat; mask:url(/electrolytes-extreme-nano3.webp) center/100% 100% no-repeat; mix-blend-mode:screen; }
+.pack-anim .shadow { position:absolute; left:12%; right:12%; bottom:-2%; height:9%; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent); animation:packShadow 6s ease-in-out infinite; z-index:-1; }
+.dust { position:absolute; inset:-6% -4%; pointer-events:none; overflow:hidden; }
+.dust i { position:absolute; bottom:10%; width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.55); opacity:0; animation:dust 7s linear infinite; }
+.dust i:nth-child(3n) { background:rgba(252,216,0,.75); width:3px; height:3px; }
+.dust i:nth-child(1){left:8%;animation-delay:0s}.dust i:nth-child(2){left:22%;animation-delay:1.4s}.dust i:nth-child(3){left:35%;animation-delay:2.8s}
+.dust i:nth-child(4){left:52%;animation-delay:.7s}.dust i:nth-child(5){left:66%;animation-delay:3.6s}.dust i:nth-child(6){left:78%;animation-delay:2.1s}
+.dust i:nth-child(7){left:90%;animation-delay:4.4s}.dust i:nth-child(8){left:44%;animation-delay:5.2s}
+@keyframes packFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-12px) } }
+@keyframes packShadow { 0%,100% { transform:scaleX(1); opacity:1 } 50% { transform:scaleX(.9); opacity:.7 } }
+@keyframes packSweep { 0%,35% { background-position:120% 0 } 75%,100% { background-position:-20% 0 } }
+@keyframes dust { 0% { transform:translate(0,0); opacity:0 } 15% { opacity:.9 } 100% { transform:translate(30px,-260px); opacity:0 } }
+@media (prefers-reduced-motion:reduce){ .pack-anim .float, .pack-anim .float::after, .pack-anim .shadow, .dust i { animation:none; } .dust { display:none; } }
 .hero .wrap > * { min-width:0; }
 
 /* KAFLE PIERWIASTKÓW */
@@ -154,6 +174,9 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 .band img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%; }
 .band::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(14,14,14,.92) 0%, rgba(14,14,14,.72) 34%, rgba(14,14,14,.1) 62%, rgba(14,14,14,0) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(14,14,14,0) 18%); z-index:1; }
 .band .wrap { z-index:2; width:100%; }
+.band video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%; opacity:0; transition:opacity .6s ease; pointer-events:none; }
+.band video.on { opacity:1; }
+@media (min-width:901px){ .band video { left:auto; right:0; width:86%; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%); mask-image:linear-gradient(90deg,transparent 0,#000 30%); } .band.vid-on img { opacity:0; transition:opacity .6s ease; } }
 .band .h2 { font-size:clamp(34px,4.6vw,64px); max-width:620px; }
 .band .lead { max-width:470px; color:#e4e4df; }
 .band .bar { display:block; width:64px; height:6px; background:var(--yel); transform:skewX(-28deg); margin:0 0 22px 4px; }
@@ -168,13 +191,15 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
   .band { min-height:auto; flex-direction:column; align-items:stretch; }
   .band img { position:relative; inset:auto; height:56vw; min-height:240px; object-position:75% 35%; }
   .band::before { background:linear-gradient(0deg, var(--bg) 0%, rgba(14,14,14,0) 30%); height:56vw; min-height:240px; bottom:auto; }
+  .band video { inset:0 0 auto 0; height:56vw; min-height:240px; object-position:62% 35%; }
   .band .wrap { padding-top:6px; padding-bottom:20px; }
   .gallery { grid-template-columns:1fr; }
 }
-@media (prefers-reduced-motion:reduce){ .shot img { transition:none; } }
+@media (prefers-reduced-motion:reduce){ .shot img { transition:none; } .band video { display:none; } }
 @media (max-width:900px){
   .hero .wrap, .two { grid-template-columns:1fr; }
-  .hero-img { order:-1; max-width:520px; margin:0 auto; }
+  .pack-anim { order:-1; max-width:520px; margin:0 auto; }
+  @keyframes dust { 0% { transform:translate(0,0); opacity:0 } 15% { opacity:.9 } 100% { transform:translate(20px,-160px); opacity:0 } }
   .hero .stripes { display:none; }
   .elements .wrap { grid-template-columns:repeat(2,1fr); }
 
@@ -217,7 +242,7 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <a class="btn-ghost" href="#inside"><span class="en">What's inside ↓</span><span class="it">Cosa contiene ↓</span><span class="pl">Skład ↓</span></a>
 </div>
 </div>
-<img alt="LONVIQ Electrolytes Extreme + Creatine 3 g, box of 30 sticks and a single stick, mango" class="hero-img" height="828" loading="eager" src="/electrolytes-extreme-creatine.webp" width="1100"/>
+<div class="pack-anim"><span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="shadow" aria-hidden="true"></span><div class="float"><img alt="LONVIQ Electrolytes Extreme + Creatine 3 g, box of 30 sticks and a single stick, mango" class="hero-img" height="716" loading="eager" src="/electrolytes-extreme-nano3.webp" width="1034"/></div></div>
 </div>
 </header>
 
@@ -236,6 +261,7 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <!-- PAS ZDJĘCIOWY: MTB -->
 <section class="band">
 <img alt="Mountain biker in black and yellow on a rocky alpine trail" decoding="async" height="941" loading="lazy" sizes="(max-width:900px) 100vw, 100vw" src="/img/extreme-mtb-1672.webp" srcset="/img/extreme-mtb-900.webp 900w, /img/extreme-mtb-1672.webp 1672w" width="1672"/>
+<video class="band-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-sm="/img/extreme-mtb-854.mp4" data-src-lg="/img/extreme-mtb-1280.mp4"></video>
 <div class="wrap">
 <span class="bar" aria-hidden="true"></span>
 <p class="eye en">Made for the hardest conditions</p><p class="eye it">Fatto per le condizioni più dure</p><p class="eye pl">Na najtrudniejsze warunki</p>
@@ -437,6 +463,29 @@ function setLang(l){
     var c = m ? m[1] : '';
     applyLang(c === 'PL' ? 'pl' : c === 'IT' ? 'it' : 'en');
   }).catch(function(){ if (!chosen) applyLang('en'); });
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('.band-video'); if(!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=navigator.connection; if (c && c.saveData) return;
+  var started=false;
+  function start(){
+    if(started) return; started=true;
+    v.src = window.matchMedia('(max-width:900px)').matches ? v.dataset.srcSm : v.dataset.srcLg;
+    v.addEventListener('playing', function(){ v.classList.add('on'); v.parentNode.classList.add('vid-on'); }, {once:true});
+    var p=v.play(); if(p && p.catch) p.catch(function(){});
+  }
+  if ('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){
+      e.forEach(function(x){
+        if(x.isIntersecting){ start(); if(v.paused && started){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+        else if(started){ v.pause(); }
+      });
+    },{rootMargin:'300px 0px'});
+    io.observe(v.parentNode);
+  } else { start(); }
 })();
 </script>
 </body>
