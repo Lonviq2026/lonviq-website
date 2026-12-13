@@ -176,6 +176,12 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 .band .wrap { z-index:2; width:100%; }
 .band video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%; opacity:0; transition:opacity .6s ease; pointer-events:none; }
 .band video.on { opacity:1; }
+.lead + .lead { margin-top:14px; }
+.lead strong { color:var(--yel); font-weight:700; }
+.vplay { position:absolute; right:28px; bottom:28px; z-index:3; width:58px; height:58px; border:0; border-radius:50%; background:var(--yel); color:#0E0E0E; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+.vplay.show { display:flex; }
+.vplay svg { width:22px; height:22px; margin-left:3px; }
+@media (max-width:900px){ .vplay { right:14px; bottom:auto; top:calc(max(56vw,240px) - 72px); width:50px; height:50px; } }
 @media (min-width:901px){ .band video { left:auto; right:0; width:86%; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%); mask-image:linear-gradient(90deg,transparent 0,#000 30%); } .band.vid-on img { opacity:0; transition:opacity .6s ease; } }
 .band .h2 { font-size:clamp(34px,4.6vw,64px); max-width:620px; }
 .band .lead { max-width:470px; color:#e4e4df; }
@@ -195,7 +201,7 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
   .band .wrap { padding-top:6px; padding-bottom:20px; }
   .gallery { grid-template-columns:1fr; }
 }
-@media (prefers-reduced-motion:reduce){ .shot img { transition:none; } .band video { display:none; } }
+@media (prefers-reduced-motion:reduce){ .shot img { transition:none; } }
 @media (max-width:900px){
   .hero .wrap, .two { grid-template-columns:1fr; }
   .pack-anim { order:-1; max-width:520px; margin:0 auto; }
@@ -261,7 +267,8 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <!-- PAS ZDJĘCIOWY: MTB -->
 <section class="band">
 <img alt="Mountain biker in black and yellow on a rocky alpine trail" decoding="async" height="941" loading="lazy" sizes="(max-width:900px) 100vw, 100vw" src="/img/extreme-mtb-1672.webp" srcset="/img/extreme-mtb-900.webp 900w, /img/extreme-mtb-1672.webp 1672w" width="1672"/>
-<video class="band-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-sm="/img/extreme-mtb-854.mp4" data-src-lg="/img/extreme-mtb-1280.mp4"></video>
+<video class="band-video" muted autoplay loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-sm="/img/extreme-mtb-854.mp4" data-src-lg="/img/extreme-mtb-1280.mp4"></video>
+<button class="vplay" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
 <div class="wrap">
 <span class="bar" aria-hidden="true"></span>
 <p class="eye en">Made for the hardest conditions</p><p class="eye it">Fatto per le condizioni più dure</p><p class="eye pl">Na najtrudniejsze warunki</p>
@@ -315,10 +322,16 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <div class="wrap two">
 <div>
 <p class="eye en">What the ingredients do</p><p class="eye it">Cosa fanno gli ingredienti</p><p class="eye pl">Co robią składniki</p>
-<h2 class="h2 en">Creatine and magnesium.</h2><h2 class="h2 it">Creatina e magnesio.</h2><h2 class="h2 pl">Kreatyna i magnez.</h2>
-<p class="lead en">Most electrolyte drinks are built around salt. This one carries 3 g of creatine, the daily amount behind the EU performance claim, and almost half of the daily magnesium reference value in the same stick.</p>
-<p class="lead it">La maggior parte degli elettroliti si basa sul sale. Questo porta 3 g di creatina, la dose giornaliera alla base dell'indicazione UE sulla prestazione, e quasi metà del valore di riferimento giornaliero di magnesio nello stesso stick.</p>
-<p class="lead pl">Większość elektrolitów opiera się na soli. Tu w jednej saszetce są 3 g kreatyny, czyli dzienna ilość, na której opiera się unijne oświadczenie o wydolności, i prawie połowa dziennej wartości referencyjnej magnezu.</p>
+<h2 class="h2 en">More than electrolytes.</h2><h2 class="h2 it">Più che elettroliti.</h2><h2 class="h2 pl">Więcej niż elektrolity.</h2>
+<p class="lead en">Sodium, potassium and chloride replace what you sweat out. On top of that, every stick carries what a regular sports drink doesn't: 3 g of creatine, a full daily serving, and 173 mg of magnesium, 46% of the NRV.</p>
+<p class="lead en">Steep climb, technical section, sprint on the last kilometre. Creatine increases physical performance in successive bursts of short-term, high intensity exercise.<sup>2</sup> Magnesium contributes to a reduction of tiredness and fatigue.<sup>1</sup></p>
+<p class="lead en"><strong>Zero sugar. One stick, one bottle, a whole day out there.</strong></p>
+<p class="lead it">Sodio, potassio e cloruro reintegrano ciò che perdi con il sudore. In più ogni stick contiene ciò che un normale drink isotonico non ha: 3 g di creatina, la dose giornaliera completa, e 173 mg di magnesio, il 46% del VNR.</p>
+<p class="lead it">Salita ripida, tratto tecnico, sprint nell'ultimo chilometro. La creatina aumenta la prestazione fisica in caso di serie successive di esercizi a breve termine e ad alta intensità.<sup>2</sup> Il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento.<sup>1</sup></p>
+<p class="lead it"><strong>Zero zuccheri. Uno stick, una borraccia, un'intera giornata là fuori.</strong></p>
+<p class="lead pl">Sód, potas i chlorki uzupełniają to, co wypacasz. Do tego każda saszetka ma coś, czego nie znajdziesz w zwykłym napoju izotonicznym: 3 g kreatyny, czyli pełną dzienną porcję, i 173 mg magnezu, czyli 46% RWS.</p>
+<p class="lead pl">Stromy podjazd, sekcja techniczna, sprint na ostatnim kilometrze. Kreatyna zwiększa wydolność fizyczną w przypadku następujących po sobie, krótkotrwałych ćwiczeń o wysokiej intensywności.<sup>2</sup> Magnez pomaga w zmniejszeniu uczucia zmęczenia i znużenia.<sup>1</sup></p>
+<p class="lead pl"><strong>Zero cukru. Jedna saszetka, jeden bidon, cały dzień w terenie.</strong></p>
 </div>
 <div>
 <div class="mblocks en">
@@ -468,24 +481,34 @@ function setLang(l){
 <script>
 (function(){
   var v=document.querySelector('.band-video'); if(!v) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var c=navigator.connection; if (c && c.saveData) return;
-  var started=false;
-  function start(){
-    if(started) return; started=true;
+  var band=v.parentNode, btn=band.querySelector('.vplay');
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c=navigator.connection, save=!!(c && c.saveData);
+  var auto=!rm && !save, loaded=false, visible=false, userPlay=false;
+  v.muted=true; v.defaultMuted=true; v.setAttribute('muted','');
+  function load(){
+    if(loaded) return; loaded=true;
     v.src = window.matchMedia('(max-width:900px)').matches ? v.dataset.srcSm : v.dataset.srcLg;
-    v.addEventListener('playing', function(){ v.classList.add('on'); v.parentNode.classList.add('vid-on'); }, {once:true});
-    var p=v.play(); if(p && p.catch) p.catch(function(){});
+    v.preload='auto'; v.load();
   }
+  v.addEventListener('playing', function(){ v.classList.add('on'); band.classList.add('vid-on'); btn.classList.remove('show'); });
+  function tryPlay(){
+    load();
+    var p=v.play();
+    if(p && p.catch) p.catch(function(){ btn.classList.add('show'); });
+  }
+  btn.addEventListener('click', function(){ userPlay=true; tryPlay(); });
+  if(!auto){ btn.classList.add('show'); return; }
+  window.addEventListener('load', function(){ setTimeout(load, 800); });
   if ('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(e){
+    new IntersectionObserver(function(e){
       e.forEach(function(x){
-        if(x.isIntersecting){ start(); if(v.paused && started){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
-        else if(started){ v.pause(); }
+        visible=x.isIntersecting;
+        if(visible){ tryPlay(); } else if(loaded && !userPlay){ v.pause(); }
       });
-    },{rootMargin:'300px 0px'});
-    io.observe(v.parentNode);
-  } else { start(); }
+    },{rootMargin:'200px 0px'}).observe(band);
+  } else { tryPlay(); }
+  document.addEventListener('touchstart', function once(){ if(visible && v.paused) tryPlay(); document.removeEventListener('touchstart', once); }, {passive:true});
 })();
 </script>
 </body>
