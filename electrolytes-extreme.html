@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>LONVIQ Electrolytes Extreme: electrolytes for extreme sports, 0 g sugar</title>
-<meta content="LONVIQ Electrolytes Extreme, Performance Series. Built for extreme sports: 173 mg magnesium, sodium, potassium, chloride and B vitamins in a 5 g mango stick. 0 g sugar. 30 sticks." name="description"/>
+<title>LONVIQ Electrolytes Extreme + Creatine 3 g: for extreme sports, 0 g sugar</title>
+<meta content="LONVIQ Electrolytes Extreme, Performance Series. Electrolytes plus 3 g creatine in every mango stick: 173 mg magnesium, sodium, potassium, chloride, B vitamins, 0 g sugar. 30 sticks. Creatine increases physical performance in successive bursts of short-term, high intensity exercise." name="description"/>
 <link href="https://lonviq.com/electrolytes-extreme.html" rel="canonical"/>
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <meta content="#0E0E0E" name="theme-color"/>
-<meta content="LONVIQ Electrolytes Extreme" property="og:title"/>
-<meta content="Built for extreme sports. 173 mg magnesium per stick, 0 g sugar." property="og:description"/>
+<meta content="LONVIQ Electrolytes Extreme + Creatine 3 g" property="og:title"/>
+<meta content="Built for extreme sports. 3 g creatine and 173 mg magnesium per stick, 0 g sugar." property="og:description"/>
 <meta content="https://lonviq.com/img/extreme-moto-1672.webp" property="og:image"/>
 <meta content="website" property="og:type"/>
 <meta content="https://lonviq.com/electrolytes-extreme.html" property="og:url"/>
@@ -70,6 +70,10 @@ body.lang-pl .en, body.lang-pl .it { display:none !important; }
 .tag span { display:inline-block; transform:skewX(12deg); }
 .hero h1 { overflow-wrap:normal; font-weight:900; font-style:italic; text-transform:uppercase; font-size:clamp(36px,4.3vw,64px); line-height:.9; letter-spacing:-.01em; margin-bottom:18px; }
 .hero h1 span { color:var(--yel); display:block; }
+.plus { display:inline-flex; align-items:center; gap:12px; background:var(--yel); color:var(--bg); font-weight:900; font-style:italic; text-transform:uppercase; font-size:clamp(20px,2.2vw,30px); line-height:1; padding:10px 20px 10px 16px; transform:skewX(-12deg); margin:4px 0 22px; }
+.plus > span { display:inline-flex; align-items:center; gap:12px; transform:skewX(12deg); }
+.plus b { font-size:1.25em; }
+.plus small { font-size:.5em; font-weight:800; letter-spacing:.08em; border-left:2px solid var(--bg); padding-left:12px; line-height:1.15; font-style:normal; }
 .trio { font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:clamp(12px,1.05vw,15px); color:#e6e6e1; margin-bottom:22px; }
 .trio i { color:var(--yel); font-style:normal; margin:0 8px; }
 .hero .lead { margin-bottom:26px; }
@@ -82,7 +86,7 @@ body.lang-pl .en, body.lang-pl .it { display:none !important; }
 
 /* KAFLE PIERWIASTKÓW */
 .elements { background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:34px 0; }
-.elements .wrap { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.elements .wrap { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
 .el { border:2px solid #3a3a3a; padding:16px 14px; }
 .el.hl { border-color:var(--yel); }
 .el .sym { font-weight:800; font-size:clamp(28px,2.6vw,38px); line-height:1; }
@@ -93,7 +97,7 @@ body.lang-pl .en, body.lang-pl .it { display:none !important; }
 section.block { padding:clamp(56px,10vh,110px) 0; position:relative; }
 
 /* 3 karty */
-.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px; }
+.cards { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:30px; }
 .card { background:var(--card); border-left:4px solid var(--yel); padding:26px 24px; }
 .card .ic { width:38px; height:38px; margin-bottom:16px; color:var(--yel); }
 .card h3 { font-weight:800; font-style:italic; text-transform:uppercase; font-size:19px; line-height:1.15; margin-bottom:8px; }
@@ -102,6 +106,8 @@ section.block { padding:clamp(56px,10vh,110px) 0; position:relative; }
 /* oświadczenia */
 .two { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,5vw,80px); align-items:start; }
 .mblocks { display:grid; gap:14px; }
+.mblock.cr .sym { font-size:22px; }
+.mblock .cond { font-size:12px; color:var(--mute); margin-top:8px; line-height:1.45; }
 .mblock { background:var(--card); border:2px solid var(--yel); padding:22px 24px 18px; }
 .mblock header { display:flex; align-items:center; gap:16px; padding-bottom:14px; margin-bottom:6px; border-bottom:1px solid var(--line); }
 .mblock .sym { flex:none; width:58px; height:58px; display:flex; align-items:center; justify-content:center; font-weight:900; font-style:italic; font-size:28px; background:var(--yel); color:var(--bg); }
@@ -171,7 +177,7 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
   .hero-img { order:-1; max-width:520px; margin:0 auto; }
   .hero .stripes { display:none; }
   .elements .wrap { grid-template-columns:repeat(2,1fr); }
-  .el.hl { grid-column:1 / -1; }
+
   .cards, .steps { grid-template-columns:1fr; }
   .buy .stripes { opacity:.25; }
 }
@@ -199,24 +205,26 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <div>
 <p class="tag"><span class="en">For extreme sports</span><span class="it">Per gli sport estremi</span><span class="pl">Dla sportów ekstremalnych</span></p>
 <h1>Electrolytes<span>Extreme</span></h1>
-<p class="trio en">Zero sugar<i>/</i>Any weather<i>/</i>173 mg magnesium</p>
-<p class="trio it">Zero zuccheri<i>/</i>Ogni condizione<i>/</i>173 mg di magnesio</p>
-<p class="trio pl">Zero cukru<i>/</i>Każda pogoda<i>/</i>173 mg magnezu</p>
-<p class="lead en">For riders, climbers, skiers and everyone who spends the whole day in the hardest terrain, in heat, frost or rain. One 5 g stick gives 173 mg of magnesium together with sodium, potassium, chloride and B vitamins. Magnesium helps reduce tiredness and fatigue and supports normal psychological function.<sup>1</sup></p>
-<p class="lead it">Per motociclisti, alpinisti, sciatori e per chi passa l'intera giornata sui terreni più duri, con il caldo, il gelo o la pioggia. Uno stick da 5 g apporta 173 mg di magnesio insieme a sodio, potassio, cloruro e vitamine del gruppo B. Il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento e alla normale funzione psicologica.<sup>1</sup></p>
-<p class="lead pl">Dla motocyklistów, wspinaczy, narciarzy i wszystkich, którzy spędzają cały dzień w najtrudniejszym terenie, w upale, mrozie albo deszczu. Jedna saszetka 5 g to 173 mg magnezu razem z sodem, potasem, chlorkami i witaminami z grupy B. Magnez pomaga zmniejszyć uczucie zmęczenia i znużenia oraz utrzymać prawidłowe funkcje psychologiczne.<sup>1</sup></p>
+<p class="plus"><span>+ <span class="en">Creatine</span><span class="it">Creatina</span><span class="pl">Kreatyna</span> <b>3 g</b><small class="en">in every<br/>stick</small><small class="it">in ogni<br/>stick</small><small class="pl">w każdej<br/>saszetce</small></span></p>
+<p class="trio en">3 g creatine<i>/</i>173 mg magnesium<i>/</i>Zero sugar</p>
+<p class="trio it">3 g di creatina<i>/</i>173 mg di magnesio<i>/</i>Zero zuccheri</p>
+<p class="trio pl">3 g kreatyny<i>/</i>173 mg magnezu<i>/</i>Zero cukru</p>
+<p class="lead en">For riders, climbers, skiers and everyone who spends the whole day in the hardest terrain, in heat, frost or rain. Every stick brings 3 g of creatine together with 173 mg of magnesium, sodium, potassium, chloride and B vitamins. Creatine increases physical performance in successive bursts of short-term, high intensity exercise,<sup>2</sup> and magnesium helps reduce tiredness and fatigue.<sup>1</sup></p>
+<p class="lead it">Per motociclisti, alpinisti, sciatori e per chi passa l'intera giornata sui terreni più duri, con il caldo, il gelo o la pioggia. Ogni stick apporta 3 g di creatina insieme a 173 mg di magnesio, sodio, potassio, cloruro e vitamine del gruppo B. La creatina aumenta la prestazione fisica in caso di serie successive di esercizi a breve termine e ad alta intensità,<sup>2</sup> e il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento.<sup>1</sup></p>
+<p class="lead pl">Dla motocyklistów, wspinaczy, narciarzy i wszystkich, którzy spędzają cały dzień w najtrudniejszym terenie, w upale, mrozie albo deszczu. Każda saszetka to 3 g kreatyny razem ze 173 mg magnezu, sodem, potasem, chlorkami i witaminami z grupy B. Kreatyna zwiększa wydolność fizyczną w przypadku następujących po sobie, krótkotrwałych ćwiczeń o wysokiej intensywności,<sup>2</sup> a magnez pomaga zmniejszyć uczucie zmęczenia i znużenia.<sup>1</sup></p>
 <div class="actions">
 <a class="btn" href="#buy"><span class="en">Where to buy</span><span class="it">Dove acquistare</span><span class="pl">Gdzie kupić</span></a>
 <a class="btn-ghost" href="#inside"><span class="en">What's inside ↓</span><span class="it">Cosa contiene ↓</span><span class="pl">Skład ↓</span></a>
 </div>
 </div>
-<img alt="LONVIQ Electrolytes Extreme, box of 30 sticks and a single stick, mango" class="hero-img" height="828" loading="eager" src="/electrolytes-extreme.webp" width="1100"/>
+<img alt="LONVIQ Electrolytes Extreme + Creatine 3 g, box of 30 sticks and a single stick, mango" class="hero-img" height="828" loading="eager" src="/electrolytes-extreme-creatine.webp" width="1100"/>
 </div>
 </header>
 
 <!-- PIERWIASTKI -->
 <div class="elements" id="inside">
 <div class="wrap">
+<div class="el hl"><div class="sym">Cr</div><div class="val">3 g</div><div class="k en">Creatine</div><div class="k it">Creatina</div><div class="k pl">Kreatyna</div></div>
 <div class="el hl"><div class="sym">Mg</div><div class="val">173 mg</div><div class="k en">Magnesium · 46% NRV</div><div class="k it">Magnesio · 46% VNR</div><div class="k pl">Magnez · 46% RWS</div></div>
 <div class="el"><div class="sym">Na</div><div class="val">577 mg</div><div class="k en">Sodium</div><div class="k it">Sodio</div><div class="k pl">Sód</div></div>
 <div class="el"><div class="sym">K</div><div class="val">346 mg</div><div class="k en">Potassium · 17% NRV</div><div class="k it">Potassio · 17% VNR</div><div class="k pl">Potas · 17% RWS</div></div>
@@ -252,6 +260,13 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <p class="pl">Z potem tracisz nie tylko wodę. Każda saszetka oddaje do bidonu sód, potas, chlorki i magnez, a magnez pomaga w utrzymaniu równowagi elektrolitowej.</p>
 </div>
 <div class="card">
+<svg class="ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M3 8v8M21 8v8M6 12h12"/></svg>
+<h3 class="en">Creatine for the hard bursts</h3><h3 class="it">Creatina per gli sforzi esplosivi</h3><h3 class="pl">Kreatyna na mocne zrywy</h3>
+<p class="en">3 g of creatine in every stick, the daily amount the EU claim is built on. Creatine increases physical performance in successive bursts of short-term, high intensity exercise.<sup>2</sup></p>
+<p class="it">3 g di creatina in ogni stick, la quantità giornaliera su cui si basa l'indicazione UE. La creatina aumenta la prestazione fisica in caso di serie successive di esercizi a breve termine e ad alta intensità.<sup>2</sup></p>
+<p class="pl">3 g kreatyny w każdej saszetce, czyli dzienna ilość, na której opiera się unijne oświadczenie. Kreatyna zwiększa wydolność fizyczną w przypadku następujących po sobie, krótkotrwałych ćwiczeń o wysokiej intensywności.<sup>2</sup></p>
+</div>
+<div class="card">
 <svg class="ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
 <h3 class="en">Head and muscles on</h3><h3 class="it">Testa e muscoli attivi</h3><h3 class="pl">Głowa i mięśnie w grze</h3>
 <p class="en">Magnesium contributes to normal functioning of the nervous system and to normal muscle function. Potassium does both too.</p>
@@ -273,22 +288,25 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <section class="block" style="padding-top:0">
 <div class="wrap two">
 <div>
-<p class="eye en">What the minerals do</p><p class="eye it">Cosa fanno i minerali</p><p class="eye pl">Co robią minerały</p>
-<h2 class="h2 en">Magnesium first.</h2><h2 class="h2 it">Prima il magnesio.</h2><h2 class="h2 pl">Najpierw magnez.</h2>
-<p class="lead en">Most electrolyte drinks are built around salt and add magnesium in small amounts. Here one stick covers almost half of the daily magnesium reference value.</p>
-<p class="lead it">La maggior parte degli elettroliti si basa sul sale e aggiunge poco magnesio. Qui uno stick copre quasi metà del valore di riferimento giornaliero di magnesio.</p>
-<p class="lead pl">Większość elektrolitów opiera się na soli i dodaje magnezu niewiele. Tu jedna saszetka pokrywa prawie połowę dziennej wartości referencyjnej magnezu.</p>
+<p class="eye en">What the ingredients do</p><p class="eye it">Cosa fanno gli ingredienti</p><p class="eye pl">Co robią składniki</p>
+<h2 class="h2 en">Creatine and magnesium.</h2><h2 class="h2 it">Creatina e magnesio.</h2><h2 class="h2 pl">Kreatyna i magnez.</h2>
+<p class="lead en">Most electrolyte drinks are built around salt. This one carries 3 g of creatine, the daily amount behind the EU performance claim, and almost half of the daily magnesium reference value in the same stick.</p>
+<p class="lead it">La maggior parte degli elettroliti si basa sul sale. Questo porta 3 g di creatina, la dose giornaliera alla base dell'indicazione UE sulla prestazione, e quasi metà del valore di riferimento giornaliero di magnesio nello stesso stick.</p>
+<p class="lead pl">Większość elektrolitów opiera się na soli. Tu w jednej saszetce są 3 g kreatyny, czyli dzienna ilość, na której opiera się unijne oświadczenie o wydolności, i prawie połowa dziennej wartości referencyjnej magnezu.</p>
 </div>
 <div>
 <div class="mblocks en">
+<article class="mblock cr"><header><span class="sym">Cr</span><div><h3>Creatine</h3><p>3 g per stick</p></div></header><ul><li>Creatine increases physical performance in successive bursts of short-term, high intensity exercise.</li></ul><p class="cond">The beneficial effect is obtained with a daily intake of 3 g of creatine. For adults performing high-intensity exercise.</p></article>
 <article class="mblock"><header><span class="sym">Mg</span><div><h3>Magnesium</h3><p>173 mg · 46% NRV per stick</p></div></header><ul><li>Magnesium contributes to a reduction of tiredness and fatigue.</li><li>Magnesium contributes to normal psychological function.</li><li>Magnesium contributes to normal functioning of the nervous system.</li><li>Magnesium contributes to normal muscle function.</li><li>Magnesium contributes to electrolyte balance.</li></ul></article>
 <article class="mblock"><header><span class="sym">K</span><div><h3>Potassium</h3><p>346 mg · 17% NRV per stick</p></div></header><ul><li>Potassium contributes to normal muscle function.</li><li>Potassium contributes to normal functioning of the nervous system.</li></ul></article>
 </div>
 <div class="mblocks it">
+<article class="mblock cr"><header><span class="sym">Cr</span><div><h3>Creatina</h3><p>3 g per stick</p></div></header><ul><li>La creatina aumenta la prestazione fisica in caso di serie successive di esercizi a breve termine e ad alta intensità.</li></ul><p class="cond">L'effetto benefico si ottiene con l'assunzione giornaliera di 3 g di creatina. Per adulti che svolgono attività fisica ad alta intensità.</p></article>
 <article class="mblock"><header><span class="sym">Mg</span><div><h3>Magnesio</h3><p>173 mg · 46% VNR per stick</p></div></header><ul><li>Il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento.</li><li>Il magnesio contribuisce alla normale funzione psicologica.</li><li>Il magnesio contribuisce al normale funzionamento del sistema nervoso.</li><li>Il magnesio contribuisce alla normale funzione muscolare.</li><li>Il magnesio contribuisce all'equilibrio elettrolitico.</li></ul></article>
 <article class="mblock"><header><span class="sym">K</span><div><h3>Potassio</h3><p>346 mg · 17% VNR per stick</p></div></header><ul><li>Il potassio contribuisce alla normale funzione muscolare.</li><li>Il potassio contribuisce al normale funzionamento del sistema nervoso.</li></ul></article>
 </div>
 <div class="mblocks pl">
+<article class="mblock cr"><header><span class="sym">Cr</span><div><h3>Kreatyna</h3><p>3 g w saszetce</p></div></header><ul><li>Kreatyna zwiększa wydolność fizyczną w przypadku następujących po sobie, krótkotrwałych ćwiczeń o wysokiej intensywności.</li></ul><p class="cond">Korzystne działanie występuje w przypadku spożywania 3 g kreatyny dziennie. Dla dorosłych wykonujących ćwiczenia o wysokiej intensywności.</p></article>
 <article class="mblock"><header><span class="sym">Mg</span><div><h3>Magnez</h3><p>173 mg · 46% RWS w saszetce</p></div></header><ul><li>Magnez pomaga w zmniejszeniu uczucia zmęczenia i znużenia.</li><li>Magnez pomaga w utrzymaniu prawidłowych funkcji psychologicznych.</li><li>Magnez pomaga w prawidłowym funkcjonowaniu układu nerwowego.</li><li>Magnez pomaga w prawidłowym funkcjonowaniu mięśni.</li><li>Magnez pomaga w utrzymaniu równowagi elektrolitowej.</li></ul></article>
 <article class="mblock"><header><span class="sym">K</span><div><h3>Potas</h3><p>346 mg · 17% RWS w saszetce</p></div></header><ul><li>Potas pomaga w prawidłowym funkcjonowaniu mięśni.</li><li>Potas pomaga w prawidłowym funkcjonowaniu układu nerwowego.</li></ul></article>
 </div>
@@ -318,13 +336,13 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <div class="steps">
 <div class="step"><p class="no">01</p>
 <h3 class="en">Tear</h3><h3 class="it">Apri</h3><h3 class="pl">Otwórz</h3>
-<p class="en">Open one 5 g stick.</p><p class="it">Apri uno stick da 5 g.</p><p class="pl">Otwórz jedną saszetkę 5 g.</p></div>
+<p class="en">Open one stick.</p><p class="it">Apri uno stick.</p><p class="pl">Otwórz jedną saszetkę.</p></div>
 <div class="step"><p class="no">02</p>
 <h3 class="en">Shake</h3><h3 class="it">Agita</h3><h3 class="pl">Wstrząśnij</h3>
 <p class="en">Pour into 500 ml of water and shake until dissolved.</p><p class="it">Versa in 500 ml d'acqua e agita fino a completo scioglimento.</p><p class="pl">Wsyp do 500 ml wody i wstrząśnij do rozpuszczenia.</p></div>
 <div class="step"><p class="no">03</p>
 <h3 class="en">Ride</h3><h3 class="it">Vai</h3><h3 class="pl">Jedź</h3>
-<p class="en">Drink before, during or after the effort. Do not exceed one stick a day.</p><p class="it">Bevi prima, durante o dopo lo sforzo. Non superare uno stick al giorno.</p><p class="pl">Pij przed wysiłkiem, w trakcie albo po nim. Nie więcej niż jedna saszetka dziennie.</p></div>
+<p class="en">One stick a day gives the 3 g of creatine. Drink it before, during or after the effort, and do not exceed one stick a day.</p><p class="it">Uno stick al giorno apporta i 3 g di creatina. Bevilo prima, durante o dopo lo sforzo e non superare uno stick al giorno.</p><p class="pl">Jedna saszetka dziennie daje 3 g kreatyny. Wypij ją przed wysiłkiem, w trakcie albo po nim i nie przekraczaj jednej saszetki dziennie.</p></div>
 </div>
 </div>
 </section>
@@ -333,7 +351,7 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <section class="block" style="padding-top:0">
 <div class="wrap two">
 <div>
-<p class="eye en">Per stick (5 g)</p><p class="eye it">Per stick (5 g)</p><p class="eye pl">W saszetce (5 g)</p>
+<p class="eye en">Per stick</p><p class="eye it">Per stick</p><p class="eye pl">W saszetce</p>
 <h2 class="h2 en">The numbers.</h2><h2 class="h2 it">I numeri.</h2><h2 class="h2 pl">Liczby.</h2>
 <p class="lead en">All values are printed on the pack. The full ingredient list is on the back of the box.</p>
 <p class="lead it">Tutti i valori sono stampati sulla confezione. L'elenco completo degli ingredienti si trova sul retro della scatola.</p>
@@ -343,14 +361,15 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <table>
 <thead><tr>
 <th><span class="en">Per stick</span><span class="it">Per stick</span><span class="pl">W saszetce</span></th>
-<th>mg</th>
+<th>&nbsp;</th>
 <th><span class="en">% NRV*</span><span class="it">% VNR*</span><span class="pl">% RWS*</span></th>
 </tr></thead>
 <tbody>
-<tr class="hl"><td><span class="en">Magnesium</span><span class="it">Magnesio</span><span class="pl">Magnez</span></td><td>173</td><td>46%</td></tr>
-<tr><td><span class="en">Sodium</span><span class="it">Sodio</span><span class="pl">Sód</span></td><td>577</td><td>–</td></tr>
-<tr><td><span class="en">Potassium</span><span class="it">Potassio</span><span class="pl">Potas</span></td><td>346</td><td>17%</td></tr>
-<tr><td><span class="en">Chloride</span><span class="it">Cloruro</span><span class="pl">Chlorki</span></td><td>418</td><td>52%</td></tr>
+<tr class="hl"><td><span class="en">Creatine</span><span class="it">Creatina</span><span class="pl">Kreatyna</span></td><td>3 g</td><td>–</td></tr>
+<tr class="hl"><td><span class="en">Magnesium</span><span class="it">Magnesio</span><span class="pl">Magnez</span></td><td>173 mg</td><td>46%</td></tr>
+<tr><td><span class="en">Sodium</span><span class="it">Sodio</span><span class="pl">Sód</span></td><td>577 mg</td><td>–</td></tr>
+<tr><td><span class="en">Potassium</span><span class="it">Potassio</span><span class="pl">Potas</span></td><td>346 mg</td><td>17%</td></tr>
+<tr><td><span class="en">Chloride</span><span class="it">Cloruro</span><span class="pl">Chlorki</span></td><td>418 mg</td><td>52%</td></tr>
 <tr><td><span class="en">Sugars</span><span class="it">Zuccheri</span><span class="pl">Cukry</span></td><td>0 g</td><td>–</td></tr>
 </tbody>
 </table>
@@ -369,17 +388,17 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <h2 class="h2 en">Coming soon to our shop and selected stores.</h2>
 <h2 class="h2 it">Presto nel nostro shop e nei negozi selezionati.</h2>
 <h2 class="h2 pl">Wkrótce w naszym sklepie i w wybranych sklepach.</h2>
-<p class="lead en">Run a bike shop, outdoor store, gym or pharmacy and want Electrolytes Extreme on your shelf? Write to us and we will send the trade terms.</p>
-<p class="lead it">Hai un negozio di moto o bici, outdoor, una palestra o una farmacia e vuoi Electrolytes Extreme sul tuo scaffale? Scrivici e ti invieremo le condizioni commerciali.</p>
-<p class="lead pl">Prowadzisz sklep motocyklowy lub rowerowy, outdoorowy, siłownię albo aptekę i chcesz mieć Electrolytes Extreme na półce? Napisz, wyślemy warunki współpracy.</p>
+<p class="lead en">Run a bike shop, outdoor store, gym or pharmacy and want Electrolytes Extreme + Creatine on your shelf? Write to us and we will send the trade terms.</p>
+<p class="lead it">Hai un negozio di moto o bici, outdoor, una palestra o una farmacia e vuoi Electrolytes Extreme + Creatina sul tuo scaffale? Scrivici e ti invieremo le condizioni commerciali.</p>
+<p class="lead pl">Prowadzisz sklep motocyklowy lub rowerowy, outdoorowy, siłownię albo aptekę i chcesz mieć Electrolytes Extreme z kreatyną na półce? Napisz, wyślemy warunki współpracy.</p>
 <a class="mail" href="mailto:contact@lonviq.com?subject=LONVIQ%20Electrolytes%20Extreme">contact@lonviq.com</a>
 </div>
 </section>
 
 <div class="wrap legal">
-<p class="en"><sup>1</sup> Magnesium contributes to a reduction of tiredness and fatigue and to normal psychological function. Food supplement. Do not exceed the recommended daily dose. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle. Keep out of the reach of young children.</p>
-<p class="it"><sup>1</sup> Il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento e alla normale funzione psicologica. Integratore alimentare. Non superare la dose giornaliera raccomandata. Gli integratori non vanno intesi come sostituti di una dieta variata ed equilibrata e di uno stile di vita sano. Tenere fuori dalla portata dei bambini al di sotto dei tre anni di età.</p>
-<p class="pl"><sup>1</sup> Magnez pomaga w zmniejszeniu uczucia zmęczenia i znużenia oraz w utrzymaniu prawidłowych funkcji psychologicznych. Suplement diety. Nie przekraczać zalecanej porcji do spożycia w ciągu dnia. Suplement diety nie może być stosowany jako substytut zróżnicowanej diety. Zrównoważona dieta i zdrowy tryb życia są ważne dla funkcjonowania organizmu. Przechowywać w miejscu niedostępnym dla małych dzieci.</p>
+<p class="en"><sup>1</sup> Magnesium contributes to a reduction of tiredness and fatigue and to normal psychological function. <sup>2</sup> Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3 g of creatine. For adults performing high-intensity exercise. Food supplement. Do not exceed the recommended daily dose. Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle. Keep out of the reach of young children.</p>
+<p class="it"><sup>1</sup> Il magnesio contribuisce alla riduzione della stanchezza e dell'affaticamento e alla normale funzione psicologica. <sup>2</sup> La creatina aumenta la prestazione fisica in caso di serie successive di esercizi a breve termine e ad alta intensità. L'effetto benefico si ottiene con l'assunzione giornaliera di 3 g di creatina. Per adulti che svolgono attività fisica ad alta intensità. Integratore alimentare. Non superare la dose giornaliera raccomandata. Gli integratori non vanno intesi come sostituti di una dieta variata ed equilibrata e di uno stile di vita sano. Tenere fuori dalla portata dei bambini al di sotto dei tre anni di età.</p>
+<p class="pl"><sup>1</sup> Magnez pomaga w zmniejszeniu uczucia zmęczenia i znużenia oraz w utrzymaniu prawidłowych funkcji psychologicznych. <sup>2</sup> Kreatyna zwiększa wydolność fizyczną w przypadku następujących po sobie, krótkotrwałych ćwiczeń o wysokiej intensywności. Korzystne działanie występuje w przypadku spożywania 3 g kreatyny dziennie. Dla dorosłych wykonujących ćwiczenia o wysokiej intensywności. Suplement diety. Nie przekraczać zalecanej porcji do spożycia w ciągu dnia. Suplement diety nie może być stosowany jako substytut zróżnicowanej diety. Zrównoważona dieta i zdrowy tryb życia są ważne dla funkcjonowania organizmu. Przechowywać w miejscu niedostępnym dla małych dzieci.</p>
 </div>
 
 <footer>
