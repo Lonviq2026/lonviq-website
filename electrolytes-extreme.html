@@ -174,6 +174,9 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 .band img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%; }
 .band::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(14,14,14,.92) 0%, rgba(14,14,14,.72) 34%, rgba(14,14,14,.1) 62%, rgba(14,14,14,0) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(14,14,14,0) 18%); z-index:1; }
 .band .wrap { z-index:2; width:100%; }
+.band video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%; opacity:0; transition:opacity .6s ease; pointer-events:none; }
+.band video.on { opacity:1; }
+@media (min-width:901px){ .band video { left:auto; right:0; width:86%; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%); mask-image:linear-gradient(90deg,transparent 0,#000 30%); } .band.vid-on img { opacity:0; transition:opacity .6s ease; } }
 .band .h2 { font-size:clamp(34px,4.6vw,64px); max-width:620px; }
 .band .lead { max-width:470px; color:#e4e4df; }
 .band .bar { display:block; width:64px; height:6px; background:var(--yel); transform:skewX(-28deg); margin:0 0 22px 4px; }
@@ -188,10 +191,11 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
   .band { min-height:auto; flex-direction:column; align-items:stretch; }
   .band img { position:relative; inset:auto; height:56vw; min-height:240px; object-position:75% 35%; }
   .band::before { background:linear-gradient(0deg, var(--bg) 0%, rgba(14,14,14,0) 30%); height:56vw; min-height:240px; bottom:auto; }
+  .band video { inset:0 0 auto 0; height:56vw; min-height:240px; object-position:62% 35%; }
   .band .wrap { padding-top:6px; padding-bottom:20px; }
   .gallery { grid-template-columns:1fr; }
 }
-@media (prefers-reduced-motion:reduce){ .shot img { transition:none; } }
+@media (prefers-reduced-motion:reduce){ .shot img { transition:none; } .band video { display:none; } }
 @media (max-width:900px){
   .hero .wrap, .two { grid-template-columns:1fr; }
   .pack-anim { order:-1; max-width:520px; margin:0 auto; }
@@ -257,6 +261,7 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <!-- PAS ZDJĘCIOWY: MTB -->
 <section class="band">
 <img alt="Mountain biker in black and yellow on a rocky alpine trail" decoding="async" height="941" loading="lazy" sizes="(max-width:900px) 100vw, 100vw" src="/img/extreme-mtb-1672.webp" srcset="/img/extreme-mtb-900.webp 900w, /img/extreme-mtb-1672.webp 1672w" width="1672"/>
+<video class="band-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-sm="/img/extreme-mtb-854.mp4" data-src-lg="/img/extreme-mtb-1280.mp4"></video>
 <div class="wrap">
 <span class="bar" aria-hidden="true"></span>
 <p class="eye en">Made for the hardest conditions</p><p class="eye it">Fatto per le condizioni più dure</p><p class="eye pl">Na najtrudniejsze warunki</p>
@@ -458,6 +463,29 @@ function setLang(l){
     var c = m ? m[1] : '';
     applyLang(c === 'PL' ? 'pl' : c === 'IT' ? 'it' : 'en');
   }).catch(function(){ if (!chosen) applyLang('en'); });
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('.band-video'); if(!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=navigator.connection; if (c && c.saveData) return;
+  var started=false;
+  function start(){
+    if(started) return; started=true;
+    v.src = window.matchMedia('(max-width:900px)').matches ? v.dataset.srcSm : v.dataset.srcLg;
+    v.addEventListener('playing', function(){ v.classList.add('on'); v.parentNode.classList.add('vid-on'); }, {once:true});
+    var p=v.play(); if(p && p.catch) p.catch(function(){});
+  }
+  if ('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){
+      e.forEach(function(x){
+        if(x.isIntersecting){ start(); if(v.paused && started){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+        else if(started){ v.pause(); }
+      });
+    },{rootMargin:'300px 0px'});
+    io.observe(v.parentNode);
+  } else { start(); }
 })();
 </script>
 </body>
