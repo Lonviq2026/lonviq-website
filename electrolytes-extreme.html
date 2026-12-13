@@ -82,7 +82,26 @@ body.lang-pl .en, body.lang-pl .it { display:none !important; }
 .btn { display:inline-block; background:var(--yel); color:var(--bg); font-weight:800; font-style:italic; font-size:13px; letter-spacing:.1em; text-transform:uppercase; padding:15px 30px; transition:background .2s; }
 .btn:hover { background:var(--ink); }
 .btn-ghost { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; border-bottom:2px solid var(--yel); padding:4px 0; }
-.hero-img { width:100%; height:auto; filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)); }
+.pack-anim { position:relative; width:100%; }
+.pack-anim .float { position:relative; animation:packFloat 6s ease-in-out infinite; will-change:transform; }
+.hero-img { display:block; width:100%; height:auto; filter:drop-shadow(0 40px 50px rgba(0,0,0,.6)); }
+/* błysk światła tylko na pudełku: maska = ten sam obraz */
+.pack-anim .float::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.38) 48%, rgba(255,250,220,.18) 52%, transparent 62%);
+  background-size:300% 100%; background-repeat:no-repeat; animation:packSweep 6s ease-in-out infinite;
+  -webkit-mask:url(/electrolytes-extreme-nano3.webp) center/100% 100% no-repeat; mask:url(/electrolytes-extreme-nano3.webp) center/100% 100% no-repeat; mix-blend-mode:screen; }
+.pack-anim .shadow { position:absolute; left:12%; right:12%; bottom:-2%; height:9%; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent); animation:packShadow 6s ease-in-out infinite; z-index:-1; }
+.dust { position:absolute; inset:-6% -4%; pointer-events:none; overflow:hidden; }
+.dust i { position:absolute; bottom:10%; width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,.55); opacity:0; animation:dust 7s linear infinite; }
+.dust i:nth-child(3n) { background:rgba(252,216,0,.75); width:3px; height:3px; }
+.dust i:nth-child(1){left:8%;animation-delay:0s}.dust i:nth-child(2){left:22%;animation-delay:1.4s}.dust i:nth-child(3){left:35%;animation-delay:2.8s}
+.dust i:nth-child(4){left:52%;animation-delay:.7s}.dust i:nth-child(5){left:66%;animation-delay:3.6s}.dust i:nth-child(6){left:78%;animation-delay:2.1s}
+.dust i:nth-child(7){left:90%;animation-delay:4.4s}.dust i:nth-child(8){left:44%;animation-delay:5.2s}
+@keyframes packFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-12px) } }
+@keyframes packShadow { 0%,100% { transform:scaleX(1); opacity:1 } 50% { transform:scaleX(.9); opacity:.7 } }
+@keyframes packSweep { 0%,35% { background-position:120% 0 } 75%,100% { background-position:-20% 0 } }
+@keyframes dust { 0% { transform:translate(0,0); opacity:0 } 15% { opacity:.9 } 100% { transform:translate(30px,-260px); opacity:0 } }
+@media (prefers-reduced-motion:reduce){ .pack-anim .float, .pack-anim .float::after, .pack-anim .shadow, .dust i { animation:none; } .dust { display:none; } }
 .hero .wrap > * { min-width:0; }
 
 /* KAFLE PIERWIASTKÓW */
@@ -175,7 +194,8 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 @media (prefers-reduced-motion:reduce){ .shot img { transition:none; } }
 @media (max-width:900px){
   .hero .wrap, .two { grid-template-columns:1fr; }
-  .hero-img { order:-1; max-width:520px; margin:0 auto; }
+  .pack-anim { order:-1; max-width:520px; margin:0 auto; }
+  @keyframes dust { 0% { transform:translate(0,0); opacity:0 } 15% { opacity:.9 } 100% { transform:translate(20px,-160px); opacity:0 } }
   .hero .stripes { display:none; }
   .elements .wrap { grid-template-columns:repeat(2,1fr); }
 
@@ -218,7 +238,7 @@ footer { border-top:1px solid var(--line); padding:30px var(--pad); display:flex
 <a class="btn-ghost" href="#inside"><span class="en">What's inside ↓</span><span class="it">Cosa contiene ↓</span><span class="pl">Skład ↓</span></a>
 </div>
 </div>
-<img alt="LONVIQ Electrolytes Extreme + Creatine 3 g, box of 30 sticks and a single stick, mango" class="hero-img" height="716" loading="eager" src="/electrolytes-extreme-nano3.webp" width="1034"/>
+<div class="pack-anim"><span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="shadow" aria-hidden="true"></span><div class="float"><img alt="LONVIQ Electrolytes Extreme + Creatine 3 g, box of 30 sticks and a single stick, mango" class="hero-img" height="716" loading="eager" src="/electrolytes-extreme-nano3.webp" width="1034"/></div></div>
 </div>
 </header>
 
